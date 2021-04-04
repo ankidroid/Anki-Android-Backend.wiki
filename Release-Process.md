@@ -15,4 +15,5 @@
     * [Staging Repositories](https://oss.sonatype.org/#stagingRepositories)
 * Close both repositories
 * Release both repositories
+    * Automatically Drop
 * Update `Anki-Android`'s dependency
