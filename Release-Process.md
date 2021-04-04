@@ -12,6 +12,7 @@
   * Run https://github.com/david-allison-1/Anki-Android-Backend/actions/workflows/publish_testing.yml
   * If either fails, resolve the issue and start again with a new version number
 * Login to [OSS Sonatype](https://oss.sonatype.org/#stagingRepositories) 
+    * [Staging Repositories](https://oss.sonatype.org/#stagingRepositories)
 * Close the repository
 * Release the repository
 * Update `Anki-Android`'s dependency
