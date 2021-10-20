@@ -12,7 +12,7 @@ gpg --gen-key
 *enter passphrase*
 *Key is returned*: 6A4C4C7E488EE7E44CD412893919C607196D9DFB
 gpg --keyserver keyserver.ubuntu.com --send-keys 6A4C4C7E488EE7E44CD412893919C607196D9DFB
-gpg --export-secret-keys 6A4C4C7E488EE7E44CD412893919C607196D9DFB
+gpg --export-secret-keys --armor 6A4C4C7E488EE7E44CD412893919C607196D9DFB
 ```
 
 ## SIGNING_PASSWORD
