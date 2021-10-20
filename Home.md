@@ -9,3 +9,4 @@ Technical documentation:
 ## Maintenance Documentation
 
 * [[Release Process]]
+* [[Secrets]]
