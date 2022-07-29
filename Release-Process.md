@@ -1,3 +1,5 @@
+# Generate the maven artifacts that most users need
+
 * Test the jar against `Anki-Android`
 * Pull the latest version of `main`
 * Update `gradle.properties`: increment version number 
@@ -11,9 +13,24 @@
   * Run https://github.com/david-allison-1/Anki-Android-Backend/actions/workflows/publish_library.yml
   * Run https://github.com/david-allison-1/Anki-Android-Backend/actions/workflows/publish_testing.yml
   * If either fails, resolve the issue and start again with a new version number
-* Login to [OSS Sonatype](https://oss.sonatype.org/#stagingRepositories) 
+* Login to [OSS Sonatype](https://oss.sonatype.org/#stagingRepositories)
+    * Currently David Allison and Mike Hardy have the credentials to do this
     * [Staging Repositories](https://oss.sonatype.org/#stagingRepositories)
 * Close both repositories
 * Release both repositories
     * Automatically Drop
 * Update `Anki-Android`'s dependency
+
+# Generate the Apple Silicon CPU architecture dylib
+
+* Run the commands to generate it (these need testing / confirmation!)
+
+```
+davidallison@Davids-MBP rslib-bridge % pwd
+/Users/davidallison/StudioProjects/Anki-Android-Backend/rslib-bridge
+rustup install 1.54.0
+rustup default 1.54.0
+cross build --release --features no-android --verbose --target aarch64-apple
+```
+
+* Upload the dylib to the latest backend release tag and attach them as `librsdroid-arm64.dylib`
