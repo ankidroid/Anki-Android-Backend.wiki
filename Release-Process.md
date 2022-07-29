@@ -39,7 +39,7 @@
 cd rslib-bridge
 cross build --release --features no-android --verbose --target aarch64-apple-darwin
 # open up a finder window with dylib named correctly, ready to go for drag-and-drop on the releases page
-cd target/aarch64-apple-darwin/release/target
+cd target/aarch64-apple-darwin/release
 mv librsdroid.dylib librsdroid-arm64.dylib
 open .
 ```
