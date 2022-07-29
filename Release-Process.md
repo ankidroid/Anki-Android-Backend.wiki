@@ -19,18 +19,31 @@
 * Close both repositories
 * Release both repositories
     * Automatically Drop
-* Update `Anki-Android`'s dependency
+* Update `Anki-Android`'s dependency on the backend
+    * Currently in `build.gradle`, as variable `ext.ankidroid_backend_version`
 
 # Generate the Apple Silicon CPU architecture dylib
 
-* Run the commands to generate it (these need testing / confirmation!)
+* Run the commands to generate it, from the root of Anki-Android-Backend clone:
 
-```
-davidallison@Davids-MBP rslib-bridge % pwd
-/Users/davidallison/StudioProjects/Anki-Android-Backend/rslib-bridge
-rustup install 1.54.0
-rustup default 1.54.0
-cross build --release --features no-android --verbose --target aarch64-apple
+```bash
+# install all requirements, make sure environment is good
+./tools/doctor.sh
+# make sure we build things clean
+\rm -fr rslib-bridge/target
+./gradlew clean
+# get the buildinfo from rslib
+./tools/get-buildinfo.sh  # may require `brew install bazelisk` first
+# do the build
+./gradlew assembleRelease -DtestBuildType=release  # this may not be necessary? have not tested without running it
+cross build --release --features no-android --verbose --target aarch64-apple-darwin
+# open up a finder window with dylib named correctly, ready to go for drag-and-drop on the releases page
+cd rslib-bridge/target/aarch64-apple-darwin/release/target
+mv librsdroid.dylib librsdroid-arm64.dylib
+open .
 ```
 
-* Upload the dylib to the latest backend release tag and attach them as `librsdroid-arm64.dylib`
+* Open the github tag for the latest build
+* Hit the pencil icon to edit the tag
+* Drag the `librsdroid-arm64.dylib` file from the Finder window to the file drop area
+* Save the edits and now Apple Silicon users may successfully run robolectric tests
