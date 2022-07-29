@@ -36,9 +36,10 @@
 ./tools/get-buildinfo.sh  # may require `brew install bazelisk` first
 # do the build
 ./gradlew assembleRelease -DtestBuildType=release  # this may not be necessary? have not tested without running it
+cd rslib-bridge
 cross build --release --features no-android --verbose --target aarch64-apple-darwin
 # open up a finder window with dylib named correctly, ready to go for drag-and-drop on the releases page
-cd rslib-bridge/target/aarch64-apple-darwin/release/target
+cd target/aarch64-apple-darwin/release/target
 mv librsdroid.dylib librsdroid-arm64.dylib
 open .
 ```
